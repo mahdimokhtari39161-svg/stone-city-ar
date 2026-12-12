@@ -825,6 +825,8 @@ window.sfdToggleDrawer=function(side){document.body.classList.remove('sfd-left-o
 window.sfdToggleTools=function(){document.body.classList.remove('sfd-left-open','sfd-right-open');document.body.classList.toggle('sfd-tools-open')};
 window.sfdCloseDrawers=function(){document.body.classList.remove('sfd-left-open','sfd-right-open','sfd-tools-open')};
 window.addEventListener('keydown',e=>{if(e.key==='Escape')sfdCloseDrawers()});
+const sfdMobileNav=document.getElementById('nv');
+if(sfdMobileNav)sfdMobileNav.addEventListener('click',e=>{if(e.target.closest('button'))sfdCloseDrawers()});
 
 // Performance tuning for phones/tablets with modest GPUs.
 try{
