@@ -776,6 +776,23 @@ button,select,input,textarea{min-height:34px}button:focus-visible,input:focus-vi
 @media(max-width:420px){header #bu{max-width:86px;overflow:hidden;text-overflow:ellipsis}#sfdInstall{display:none!important}.sfd-help-grid{grid-template-columns:1fr}}
 @media(orientation:landscape) and (max-width:900px){header{min-height:36px}#nv{max-height:34px}#sfdMobileDock{left:7px;right:7px;bottom:5px}#sfdMobileDock button{min-height:36px}#sc{max-height:45vh!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Mobile refinement: keep the 3D canvas clear and reveal advanced tools only on demand. */
+@media(max-width:900px){
+ #nv{display:none!important;position:fixed!important;z-index:11!important;left:9px!important;right:9px!important;bottom:calc(68px + var(--sfd-safe-b))!important;top:auto!important;width:auto!important;max-height:48dvh!important;overflow:auto!important;white-space:normal!important;flex-wrap:wrap!important;align-content:flex-start!important;gap:6px!important;padding:10px!important;border:1px solid var(--bd)!important;border-radius:15px!important;box-shadow:var(--sfd-shadow)!important;background:var(--pn)!important}
+ body.sfd-tools-open #nv{display:flex!important}
+ #nv button{flex:1 1 calc(50% - 8px);min-height:40px!important;font-size:12px!important;white-space:normal!important}
+ #sfdMobileDock{gap:6px;left:8px;right:8px;bottom:calc(7px + var(--sfd-safe-b));padding:6px}
+ #sfdMobileDock button{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;line-height:1.35}
+ #sfdMobileDock button span{font-size:17px}
+ .ov[style*="top:50px"],.ov[style*="top:8px"][style*="left:8px"],#sc{display:none!important}
+ .ov[style*="top:8px"][style*="right:8px"]{top:8px!important;right:8px!important;left:auto!important;max-width:calc(100vw - 16px);background:color-mix(in srgb,var(--pn) 90%,transparent);backdrop-filter:blur(8px)}
+ #cw{background:var(--bg)}
+ #tt{bottom:calc(68px + var(--sfd-safe-b))}
+}
+@media(max-width:420px){
+ #sfdMobileDock button{font-size:9px;padding:4px 2px}
+ #sfdMobileDock button span{font-size:16px}
+}
 @media print{#sfdMobileDock,#sfdShade{display:none!important}}
 </style>`);
 
@@ -798,16 +815,15 @@ document.querySelector('header').insertAdjacentHTML('beforeend', `<button id="sf
 document.querySelector('#cw').insertAdjacentHTML('beforeend', `
 <div id="sfdShade" onclick="sfdCloseDrawers()"></div>
 <div id="sfdMobileDock" aria-label="ابزارهای سریع موبایل">
- <button onclick="sfdToggleDrawer('left')"><span>🪨</span>سنگ‌ها</button>
+ <button onclick="sfdToggleDrawer('left')"><span>🪨</span>کتابخانه سنگ</button>
  <button onclick="sfdToggleDrawer('right')"><span>⚙️</span>تنظیمات</button>
- <button onclick="CTOG();sfdCloseDrawers()"><span>🏛️</span>ستون‌ها</button>
- <button onclick="SAVE()"><span>💾</span>ذخیره</button>
- <button onclick="inv()"><span>📄</span>پیش‌فاکتور</button>
- <button onclick="UN()"><span>↩️</span>بازگشت</button>
+ <button onclick="sfdToggleTools()"><span>☰</span>همه ابزارها</button>
+ <button class="pri" onclick="SAVE();sfdCloseDrawers()"><span>💾</span>ذخیره طرح</button>
 </div>`);
 
-window.sfdToggleDrawer=function(side){document.body.classList.remove('sfd-left-open','sfd-right-open');document.body.classList.add(side==='left'?'sfd-left-open':'sfd-right-open')};
-window.sfdCloseDrawers=function(){document.body.classList.remove('sfd-left-open','sfd-right-open')};
+window.sfdToggleDrawer=function(side){document.body.classList.remove('sfd-left-open','sfd-right-open','sfd-tools-open');document.body.classList.add(side==='left'?'sfd-left-open':'sfd-right-open')};
+window.sfdToggleTools=function(){document.body.classList.remove('sfd-left-open','sfd-right-open');document.body.classList.toggle('sfd-tools-open')};
+window.sfdCloseDrawers=function(){document.body.classList.remove('sfd-left-open','sfd-right-open','sfd-tools-open')};
 window.addEventListener('keydown',e=>{if(e.key==='Escape')sfdCloseDrawers()});
 
 // Performance tuning for phones/tablets with modest GPUs.
